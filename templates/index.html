@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard de Ventas</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; color: #222; }
+    h1 { text-align: center; }
+    .kpis { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+    .kpi { background: #fff; border-radius: 10px; padding: 20px; min-width: 180px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+    .kpi b { display: block; font-size: 28px; color: #1a73e8; }
+    table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 30px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #1a3a5c; color: #fff; }
+    .tabla { overflow-x: auto; }
+    .error { background: #fdecea; color: #b71c1c; padding: 16px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard de Ventas en Tiempo Real</h1>
+
+  {% if error %}
+    <div class="error">No se pudieron cargar los datos: {{ error }}</div>
+  {% else %}
+    <div class="kpis">
+      <div class="kpi">Total de registros <b>{{ total_registros }}</b></div>
+      <div class="kpi">Suma de ventas <b>{{ suma_ventas }}</b></div>
+      <div class="kpi">Precio máximo <b>{{ precio_maximo }}</b></div>
+    </div>
+
+    <h2>Resumen por categoría</h2>
+    <div class="tabla">
+      <table>
+        <tr><th>Categoría</th><th>Registros</th><th>Ventas</th></tr>
+        {% for r in resumen %}
+        <tr><td>{{ r.Categoria }}</td><td>{{ r.Registros }}</td><td>{{ r.Ventas }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <h2>Datos del Google Sheet</h2>
+    <div class="tabla">
+      <table>
+        <tr>{% for c in columnas %}<th>{{ c }}</th>{% endfor %}</tr>
+        {% for fila in filas %}
+        <tr>{% for c in columnas %}<td>{{ fila[c] }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% endif %}
+</body>
+</html>
